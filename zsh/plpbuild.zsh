@@ -6,12 +6,10 @@
 #
 # @author    Tony Smith
 # @copyright 2026, Tony Smith
-# @version   0.1.2
+# @version   0.1.3
 # @license   MIT
 
-set -e
-set -o pipefail
-set -u
+set -eu pipefail
 
 macfuse=0
 install=0

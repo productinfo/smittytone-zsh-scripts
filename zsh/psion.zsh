@@ -1,6 +1,8 @@
 #!/usr/bin/env zsh
 
-# version 0.1.2
+# version 0.1.3
+
+set -eu pipefail
 
 SPEED_3=19200
 SPEED_5=115200
