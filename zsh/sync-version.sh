@@ -21,7 +21,7 @@
 # Copyright © 2026 Tony Smith. All rights reserved.
 # Source code available under the MIT licence.
 
-set -eu pipefail
+set -eu
 
 # This script depends on xcodebuild and /usr/libexec/PlistBuddy, which are
 # macOS-only tools. Abort immediately on any other platform.

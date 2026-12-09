@@ -9,7 +9,7 @@
 # @version   0.1.3
 # @license   MIT
 
-set -eu pipefail
+set -eu
 
 macfuse=0
 install=0

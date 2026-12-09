@@ -2,7 +2,7 @@
 
 # version 0.1.3
 
-set -eu pipefail
+set -eu
 
 SPEED_3=19200
 SPEED_5=115200
