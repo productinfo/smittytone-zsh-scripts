@@ -2,6 +2,8 @@
 
 # sync-version.sh
 #
+# 0.1.2
+#
 # Reads the MARKETING_VERSION and CURRENT_PROJECT_VERSION build settings from
 # the host Xcode project and writes them into swift_version.swift, so
 # that `swift build`/`swift test` report the same version and build numbers
@@ -29,7 +31,8 @@ if [ "$(uname)" != "Darwin" ]; then
 fi
 
 ######################
-NAME=<tool name>
+NAME="<tool name>"
+# Change the following line if the source is in a differently-named directory
 SOURCE_DIR="${NAME}"
 ######################
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -60,7 +63,7 @@ else
         exit 1
     fi
 
-    BUILD_SETTINGS=$(xcodebuild -project "${XCODEPROJ}" -target ${NAME} -configuration "${CONFIGURATION}" -showBuildSettings 2>/dev/null)
+    BUILD_SETTINGS=$(xcodebuild -project "${XCODEPROJ}" -target "${NAME}" -configuration "${CONFIGURATION}" -showBuildSettings 2>/dev/null)
 
     VERSION=$(printf '%s\n' "${BUILD_SETTINGS}" | awk -F' = ' '/ MARKETING_VERSION /{print $2; exit}')
     BUILD=$(printf '%s\n' "${BUILD_SETTINGS}" | awk -F' = ' '/ CURRENT_PROJECT_VERSION /{print $2; exit}')
@@ -122,7 +125,7 @@ let SWIFT_BUILD_PROCESS_VERSION = "${ESCAPED_VERSION}"
 let SWIFT_BUILD_PROCESS_BUILD = ${BUILD}
 EOF
 
-printf 'Version written to %s: version %s, build %s\n' "${TARGET_FILE}" "${VERSION}" "${BUILD})"
+printf 'Version written to %s: version %s, build %s\n' "${TARGET_FILE}" "${VERSION}" "${BUILD}"
 
 if [ -f "${TARGET_PLIST}" ]; then
     /usr/libexec/plistbuddy -c "set CFBundleShortVersionString ${ESCAPED_VERSION}" "${TARGET_PLIST}"
@@ -131,9 +134,9 @@ if [ -f "${TARGET_PLIST}" ]; then
     /usr/libexec/plistbuddy -c "set NSHumanReadableCopyright Copyright\ ©\ ${YEAR},\ Tony\ Smith.\ All\ rights\ reserved" "${TARGET_PLIST}"
 
     if [ "${IN_XCODE}" = "1" ]; then
-        echo "Version written to ${TARGET_PLIST}: version ${VERSION}, build ${BUILD})"
+        echo "Version written to ${TARGET_PLIST}: version ${VERSION}, build ${BUILD}"
     else
-        printf 'Version written to %s: version %s, build %s\n' "${TARGET_PLIST}" "${VERSION}" "${BUILD})"
+        printf 'Version written to %s: version %s, build %s\n' "${TARGET_PLIST}" "${VERSION}" "${BUILD}"
     fi
 else
     if [ "${IN_XCODE}" = "1" ]; then
